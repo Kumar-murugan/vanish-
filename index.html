@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AETHERIS | AI Healthcare Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-overlay"></div>
+    <div class="glow-sphere sphere-1"></div>
+    <div class="glow-sphere sphere-2"></div>
+
+    <canvas id="particleCanvas"></canvas>
+
+    <div class="dashboard-container">
+        <header class="main-header">
+            <div class="logo">
+                <span class="logo-icon">▲</span>
+                <h1>AETHERIS <span class="os-version">v2.0.26</span></h1>
+            </div>
+            <div class="ai-status">
+                <div class="status-indicator"></div>
+                <span class="status-text">NEURAL LINK ACTIVE</span>
+            </div>
+            <div class="user-profile">
+                <div class="profile-info">
+                    <span class="patient-id">PATIENT-ID: #8829-X</span>
+                    <span class="patient-name">Arthur Vance</span>
+                </div>
+                <div class="profile-avatar">AV</div>
+            </div>
+        </header>
+
+        <aside class="sidebar">
+            <nav>
+                <div class="nav-item active"><div class="icon">⬡</div></div>
+                <div class="nav-item"><div class="icon">🧬</div></div>
+                <div class="nav-item"><div class="icon">📊</div></div>
+                <div class="nav-item"><div class="icon">⚙️</div></div>
+            </nav>
+        </aside>
+
+        <main class="dashboard-grid">
+            <!-- Heart Rate Card -->
+            <div class="card glass-card" id="card-heartbeat">
+                <div class="card-header">
+                    <h3>HEART RATE</h3>
+                    <span class="card-tag">LIVE</span>
+                </div>
+                <div class="card-content heartbeat-container">
+                    <div class="stat-value">72 <span class="unit">BPM</span></div>
+                    <svg class="heartbeat-graph" viewBox="0 0 200 60">
+                        <path class="graph-path" d="M0,30 L20,30 L30,10 L40,50 L50,30 L70,30 L80,10 L90,50 L100,30 L120,30 L130,10 L140,50 L150,30 L170,30 L180,10 L190,50 L200,30" />
+                    </svg>
+                </div>
+                <div class="card-footer">
+                    <span class="trend positive">↑ 2% vs avg</span>
+                </div>
+            </div>
+
+            <!-- Neural Activity Card -->
+            <div class="card glass-card" id="card-neural">
+                <div class="card-header">
+                    <h3>NEURAL ACTIVITY</h3>
+                </div>
+                <div class="card-content">
+                    <div class="stat-value">94<span class="unit">%</span></div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 94%"></div>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <span class="label">COGNITIVE LOAD: STABLE</span>
+                </div>
+            </div>
+
+            <!-- AI Assistant Card -->
+            <div class="card glass-card ai-assistant" id="card-ai">
+                <div class="card-header">
+                    <h3>AI MEDICAL ASSISTANT</h3>
+                </div>
+                <div class="card-content">
+                    <div class="ai-avatar-glow"></div>
+                    <p class="ai-message">"Vitals are optimal. Reminding you to take Hydration-7 in 15 minutes."</p>
+                </div>
+                <div class="card-footer">
+                    <button class="action-btn">VOICE COMMAND</button>
+                </div>
+            </div>
+
+            <!-- Oxygen Card -->
+            <div class="card glass-card" id="card-oxygen">
+                <div class="card-header">
+                    <h3>BLOOD OXYGEN</h3>
+                </div>
+                <div class="card-content">
+                    <div class="stat-value">98<span class="unit">%</span></div>
+                    <div class="circular-chart">
+                        <svg viewBox="0 0 36 36" class="circular-svg">
+                            <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                            <path class="circle-fill" stroke-dasharray="98, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sleep Analytics -->
+            <div class="card glass-card wide-card" id="card-sleep">
+                <div class="card-header">
+                    <h3>SLEEP ANALYTICS</h3>
+                    <span class="card-tag">WEEKLY</span>
+                </div>
+                <div class="card-content chart-content">
+                    <div class="bar-chart">
+                        <div class="bar" style="height: 60%"></div>
+                        <div class="bar" style="height: 80%"></div>
+                        <div class="bar" style="height: 40%"></div>
+                        <div class="bar" style="height: 90%"></div>
+                        <div class="bar" style="height: 70%"></div>
+                        <div class="bar" style="height: 85%"></div>
+                        <div class="bar active" style="height: 75%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interaction Card -->
+            <div class="card glass-card vanish-trigger" id="card-vanish">
+                <div class="card-header">
+                    <h3>SYSTEM TEST</h3>
+                </div>
+                <div class="card-content centered">
+                    <div class="vanish-orb"></div>
+                    <p class="instruction">TOUCH TO VANISH</p>
+                </div>
+            </div>
+        </main>
+
+        <footer class="bottom-bar">
+            <div class="system-logs">
+                <span class="log-entry">> Encrypting patient data... DONE</span>
+                <span class="log-entry">> Monitoring heartbeat... STABLE</span>
+            </div>
+            <div class="time-display">02:43 AM</div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
